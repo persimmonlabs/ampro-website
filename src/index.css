@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+/* ===========================================
+   Base Styles (before Tailwind utilities)
+   =========================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #FFFFFF;
+  color: #1A2744;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #FACC15;
+  color: #1A2744;
+}
+
+/* Typography */
+.heading-display {
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.heading-section {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.label-uppercase {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Container */
+.container-ampro {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-ampro {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Animations */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Form Inputs */
+input, textarea, select {
+  border: 2px solid #1A2744;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #FFFFFF;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 2px 2px 0px 0px #1A2744;
+  transform: translate(-1px, -1px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1A2744;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0066CC;
+}
+
+/* ===========================================
+   AMPRO BRAND COLORS - HIGHEST SPECIFICITY
+   These override EVERYTHING including Tailwind
+   Using html body prefix for max specificity
+   =========================================== */
+
+/* Navy - Primary dark color */
+html body .bg-ampro-navy,
+.bg-ampro-navy {
+  background-color: #1A2744 !important;
+}
+
+html body .text-ampro-navy,
+.text-ampro-navy {
+  color: #1A2744 !important;
+}
+
+html body .border-ampro-navy,
+.border-ampro-navy {
+  border-color: #1A2744 !important;
+}
+
+/* Blue - Primary brand color */
+html body .bg-ampro-blue,
+.bg-ampro-blue {
+  background-color: #0066CC !important;
+}
+
+html body .text-ampro-blue,
+.text-ampro-blue {
+  color: #0066CC !important;
+}
+
+html body .border-ampro-blue,
+.border-ampro-blue {
+  border-color: #0066CC !important;
+}
+
+/* Yellow - Accent color */
+html body .bg-ampro-yellow,
+.bg-ampro-yellow {
+  background-color: #FACC15 !important;
+}
+
+html body .text-ampro-yellow,
+.text-ampro-yellow {
+  color: #1A2744 !important;
+}
+
+html body .border-ampro-yellow,
+.border-ampro-yellow {
+  border-color: #FACC15 !important;
+}
+
+/* Dark variants */
+html body .bg-ampro-blue-dark,
+.bg-ampro-blue-dark {
+  background-color: #004C99 !important;
+}
+
+html body .bg-ampro-navy-dark,
+.bg-ampro-navy-dark {
+  background-color: #0F1A2E !important;
+}
+
+/* Hover states */
+html body .hover\:bg-ampro-navy:hover,
+.hover\:bg-ampro-navy:hover {
+  background-color: #1A2744 !important;
+}
+
+html body .hover\:bg-ampro-blue:hover,
+.hover\:bg-ampro-blue:hover {
+  background-color: #0066CC !important;
+}
+
+html body .hover\:bg-ampro-yellow:hover,
+.hover\:bg-ampro-yellow:hover {
+  background-color: #FACC15 !important;
+}
+
+html body .hover\:bg-ampro-blue-dark:hover,
+.hover\:bg-ampro-blue-dark:hover {
+  background-color: #004C99 !important;
+}
+
+html body .hover\:bg-ampro-navy-dark:hover,
+.hover\:bg-ampro-navy-dark:hover {
+  background-color: #0F1A2E !important;
+}
+
+html body .hover\:text-ampro-navy:hover,
+.hover\:text-ampro-navy:hover {
+  color: #1A2744 !important;
+}
+
+html body .hover\:text-ampro-blue:hover,
+.hover\:text-ampro-blue:hover {
+  color: #0066CC !important;
+}
+
+html body .hover\:text-ampro-yellow:hover,
+.hover\:text-ampro-yellow:hover {
+  color: #FACC15 !important;
+}
+
+html body .hover\:text-white:hover,
+.hover\:text-white:hover {
+  color: #FFFFFF !important;
+}
+
+html body .hover\:border-ampro-blue:hover,
+.hover\:border-ampro-blue:hover {
+  border-color: #0066CC !important;
+}
+
+html body .hover\:border-ampro-navy:hover,
+.hover\:border-ampro-navy:hover {
+  border-color: #1A2744 !important;
+}
+
+/* ===========================================
+   GLOBAL OVERRIDES - Replace black with navy
+   =========================================== */
+html body .bg-black,
+.bg-black {
+  background-color: #1A2744 !important;
+  color: #FFFFFF !important;
+}
+
+html body .text-black,
+.text-black {
+  color: #1A2744 !important;
+}
+
+html body .border-black,
+.border-black {
+  border-color: #1A2744 !important;
+}
+
+html body .hover\:bg-black:hover,
+.hover\:bg-black:hover {
+  background-color: #1A2744 !important;
+}
+
+html body .hover\:text-black:hover,
+.hover\:text-black:hover {
+  color: #1A2744 !important;
+}
+
+html body .hover\:border-black:hover,
+.hover\:border-black:hover {
+  border-color: #1A2744 !important;
+}
+
+/* Ensure text-white always wins on dark backgrounds */
+html body .bg-black.text-white,
+.bg-black.text-white,
+html body .bg-black .text-white,
+.bg-black .text-white {
+  color: #FFFFFF !important;
+}
+
+/* ===========================================
+   Brutalist Components
+   =========================================== */
+.shadow-brutal {
+  box-shadow: 3px 3px 0px 0px #1A2744 !important;
+}
+
+html body .hover\:shadow-brutal:hover,
+.hover\:shadow-brutal:hover {
+  box-shadow: 3px 3px 0px 0px #1A2744 !important;
+}
+
+.btn-brutal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 2px solid #1A2744;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-brutal-primary {
+  background-color: #1A2744;
+  color: #FFFFFF;
+  border-color: #1A2744;
+  border-radius: 4px;
+}
+
+.btn-brutal-primary:hover {
+  background-color: #FACC15;
+  color: #1A2744;
+  border-color: #1A2744;
+  box-shadow: 3px 3px 0px 0px #1A2744;
+  transform: translate(-2px, -2px);
+}
+
+.card-brutal {
+  border: 1px solid #1A2744;
+  transition: all 0.2s ease;
+}
+
+.card-brutal:hover {
+  box-shadow: 3px 3px 0px 0px #1A2744;
+  transform: translate(-2px, -2px);
+}
+
+/* ===========================================
+   NAVIGATION BAR - Force white text globally
+   =========================================== */
+html body nav.bg-ampro-navy,
+nav.bg-ampro-navy {
+  color: #FFFFFF !important;
+}
+
+html body nav.bg-ampro-navy *,
+nav.bg-ampro-navy * {
+  color: #FFFFFF;
+}
+
+/* Ensure dropdown items stay gray (they have white bg) */
+html body nav.bg-ampro-navy .bg-white,
+nav.bg-ampro-navy .bg-white,
+html body nav.bg-ampro-navy .bg-white *,
+nav.bg-ampro-navy .bg-white * {
+  color: #374151 !important;
+}
+
+/* Dropdown hover state */
+html body nav.bg-ampro-navy .bg-white a:hover,
+nav.bg-ampro-navy .bg-white a:hover {
+  color: #FFFFFF !important;
+}
+
+/* Yellow CTA button text should be navy */
+html body nav.bg-ampro-navy .bg-ampro-yellow,
+nav.bg-ampro-navy .bg-ampro-yellow {
+  color: #1A2744 !important;
+}
+
+/* ===========================================
+   BLUE BACKGROUNDS - Always white text
+   =========================================== */
+html body .bg-ampro-blue,
+.bg-ampro-blue {
+  color: #FFFFFF !important;
+}
+
+html body .hover\:bg-ampro-blue:hover,
+.hover\:bg-ampro-blue:hover {
+  color: #FFFFFF !important;
+}
+
+/* ===========================================
+   NAVY BACKGROUNDS - Always white text
+   (Buttons, sections, etc.)
+   =========================================== */
+html body .bg-ampro-navy,
+.bg-ampro-navy {
+  color: #FFFFFF !important;
+}
+
+html body .hover\:bg-ampro-navy:hover,
+.hover\:bg-ampro-navy:hover {
+  color: #FFFFFF !important;
+}

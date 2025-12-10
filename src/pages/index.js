@@ -1,0 +1,11 @@
+export { default as HomePage } from './HomePage';
+export { default as AboutPage } from './AboutPage';
+export { default as StructurePage } from './StructurePage';
+export { default as DirectoratesPage } from './DirectoratesPage';
+export { default as BenefitsPage } from './BenefitsPage';
+export { default as GuidesPage } from './GuidesPage';
+export { default as NewsPage } from './NewsPage';
+export { default as EthicsPage } from './EthicsPage';
+export { default as GRVPage } from './GRVPage';
+export { default as ContactPage } from './ContactPage';
+export { default as AssociatePage } from './AssociatePage';
